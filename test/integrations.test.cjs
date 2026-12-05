@@ -1,0 +1,20 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { safeProjectPath, nodeVersionAtLeast, SKILL_REPOSITORIES } = require('../electron/lib/integrations.cjs');
+test('project path guard accepts project children', () => { const root = fs.mkdtempSync(path.join(os.tmpdir(),'pbc-test-')); assert.equal(safeProjectPath(root,'src/index.ts'),path.join(root,'src/index.ts')); fs.rmSync(root,{recursive:true,force:true}); });
+test('project path guard rejects traversal', () => { const root = fs.mkdtempSync(path.join(os.tmpdir(),'pbc-test-')); assert.throws(()=>safeProjectPath(root,'../outside')); fs.rmSync(root,{recursive:true,force:true}); });
+test('REA/BLA Node engine compatibility floors are enforced', () => { assert.equal(nodeVersionAtLeast('v22.16.0','22.23.4'),false); assert.equal(nodeVersionAtLeast('v22.23.4','22.23.4'),true); assert.equal(nodeVersionAtLeast('v24.0.0','22.23.4'),false); assert.equal(nodeVersionAtLeast('v24.22.1','22.23.4'),true); assert.equal(nodeVersionAtLeast('v26.12.1','22.23.4'),true); });
+test('skill import repository list is explicit', () => { assert.equal(Object.keys(SKILL_REPOSITORIES).length,5); assert.equal(SKILL_REPOSITORIES['founder-skill'],'Jakeschincariol/founder-skill'); });
+test('ARTEX JSON report parser identifies a findings array', () => {
+  const { parseArtexReport } = require('../electron/lib/integrations.cjs');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(),'pbc-report-'));
+  const report = path.join(root,'report.json');
+  fs.writeFileSync(report, JSON.stringify({ findings: [{ id: 'F-1', severity: 'low' }] }));
+  const parsed = parseArtexReport(report);
+  assert.equal(parsed.findingCount, 1);
+  assert.equal(parsed.findings[0].id, 'F-1');
+  fs.rmSync(root,{recursive:true,force:true});
+});

@@ -1,0 +1,68 @@
+{
+  "name": "prometheus-bricks-coder",
+  "version": "0.4.9",
+  "private": true,
+  "description": "Prometheus Bricks Coder with universal managed Windows dependency and tool installation",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "build": "tsc -b && vite build",
+    "start": "electron .",
+    "dist:win": "npm run test:all && npm run build && electron-builder --win nsis",
+    "test": "node --test test/*.test.cjs",
+    "lint": "node --check electron/main.cjs && node --check electron/lib/dependency-manager.cjs && node --check electron/preload.cjs && node --check electron/lib/agent-contract.cjs && node --check electron/lib/model-manager.cjs && node --check electron/lib/intelligence-engine.cjs && node --check electron/lib/optional-integrations.cjs && node --check electron/lib/integrations.cjs && node --check electron/lib/advanced-integrations.cjs && node --check electron/lib/langgraph-runtime.cjs && node --check electron/lib/visual.cjs && node --check electron/lib/orchestrator.cjs && node --check electron/lib/execution-brief.cjs && node --check electron/lib/workspace.cjs && node --check electron/lib/verification.cjs && node --check electron/lib/repair-loop.cjs && node --check electron/lib/change-review.cjs && node --check electron/lib/orchestrator.cjs",
+    "setup:win": "powershell -ExecutionPolicy Bypass -File scripts/setup-windows.ps1",
+    "test:all": "npm test && npm run lint"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "~5.7.2",
+    "@vue/compiler-sfc": "^3.5.13",
+    "svelte": "^5.16.0",
+    "@vue/compiler-dom": "^3.5.13",
+    "@langchain/core": "^1.5.1",
+    "@langchain/langgraph": "^1.7.5",
+    "@langchain/openai": "^1.8.5",
+    "deepagents": "^1.17.1",
+    "langchain": "^1.6.8",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "vite": "^6.0.5",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.prometheusbricks.coder",
+    "productName": "Prometheus Bricks Coder",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "perMachine": false,
+      "allowElevation": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "artifactName": "Prometheus-Bricks-Coder-${version}-Setup.${ext}"
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "application": "Prometheus Bricks Coder",
+  "release": "0.4.7",
+  "integrationPolicy": "Status labels distinguish implemented local workflows from external CLI diagnostics; no external tool is considered operational without an installed CLI and a verified task/result contract.",
+  "components": [
+    {
+      "id": "langgraph",
+      "name": "LangGraph",
+      "category": "intelligence",
+      "role": "Workflow orchestration and state graph",
+      "status": "runtime-stategraph-parallel-planning-branches",
+      "bundled": true
+    },
+    {
+      "id": "deep-agents",
+      "name": "Deep Agents",
+      "category": "intelligence",
+      "role": "Planning and subagent delegation",
+      "status": "runtime-agent-with-project-rooted-virtual-filesystem-backend-no-shell",
+      "bundled": true
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "category": "coding",
+      "command": "opencode",
+      "status": "cli-detection-and-launch-adapter",
+      "bundled": false
+    },
+    {
+      "id": "openhands",
+      "name": "OpenHands",
+      "category": "coding",
+      "command": "openhands",
+      "status": "cli-detection-and-launch-adapter",
+      "bundled": false
+    },
+    {
+      "id": "aider",
+      "name": "Aider",
+      "category": "coding",
+      "command": "aider",
+      "status": "cli-detection-and-launch-adapter",
+      "bundled": false
+    },
+    {
+      "id": "swe-agent",
+      "name": "SWE-agent",
+      "category": "coding",
+      "command": "swe-agent",
+      "status": "cli-detection-and-launch-adapter",
+      "bundled": false
+    },
+    {
+      "id": "cline",
+      "name": "Cline",
+      "category": "coding",
+      "command": "cline",
+      "status": "cli-detection-and-launch-adapter",
+      "bundled": false
+    },
+    {
+      "id": "taste-skill",
+      "name": "Taste Skill",
+      "repository": "Leonxlnx/taste-skill",
+      "category": "design-skill",
+      "status": "allowlisted-skill-importer-review-required",
+      "bundled": false
+    },
+    {
+      "id": "emil-skills",
+      "name": "Emil Kowalski Skills",
+      "repository": "Emilkowalski/skills",
+      "category": "design-skill",
+      "status": "allowlisted-skill-importer-review-required",
+      "bundled": false
+    },
+    {
+      "id": "impeccable",
+      "name": "Impeccable",
+      "repository": "pbakaus/impeccable",
+      "category": "design-skill",
+      "status": "allowlisted-skill-importer-review-required",
+      "bundled": false
+    },
+    {
+      "id": "unslop",
+      "name": "Unslop",
+      "repository": "heydamir/unslop",
+      "category": "design-skill",
+      "status": "allowlisted-skill-importer-review-required",
+      "bundled": false
+    },
+    {
+      "id": "founder-skill",
+      "name": "Founder Skill",
+      "repository": "Jakeschincariol/founder-skill",
+      "category": "business-skill",
+      "status": "allowlisted-skill-importer-review-required",
+      "bundled": false
+    },
+    {
+      "id": "rea",
+      "name": "REA",
+      "category": "reverse-engineering",
+      "status": "rea-agents-cli-static-javascript-electron-analysis-adapter",
+      "bundled": false
+    },
+    {
+      "id": "craft-anything",
+      "name": "Craft Anything",
+      "repository": "storytold/craft-anything",
+      "category": "recreation",
+      "status": "cli-diagnostic-only-not-task-execution",
+      "bundled": false
+    },
+    {
+      "id": "bla",
+      "name": "Blind LLM Agents (BLA)",
+      "category": "build-protection",
+      "status": "bla-agents-cli-doctor-audit-lint-and-non-in-place-harden-adapter",
+      "bundled": false
+    },
+    {
+      "id": "artex",
+      "name": "ARTEX",
+      "repository": "lucasbelem/artex",
+      "category": "security-testing",
+      "status": "local-console-connector-and-json-report-import-no-scan-trigger",
+      "bundled": false
+    },
+    {
+      "id": "jcode",
+      "name": "JCode",
+      "category": "coding",
+      "command": "jcode",
+      "status": "cli-diagnostic-only-no-project-task-contract",
+      "bundled": false
+    },
+    {
+      "id": "website-monitor",
+      "name": "Website Monitoring",
+      "category": "monitoring",
+      "status": "persistent-background-http-health-checks-while-desktop-app-runs",
+      "bundled": true
+    },
+    {
+      "id": "deploy-adapters",
+      "name": "Deployment Adapters",
+      "category": "deployment",
+      "providers": [
+        "vercel",
+        "netlify",
+        "firebase-hosting",
+        "cloudflare-pages"
+      ],
+      "status": "explicit-approval-cli-adapters-require-authenticated-provider-cli",
+      "bundled": true
+    }
+  ]
+}
